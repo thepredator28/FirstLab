@@ -8,7 +8,7 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
-public class XmlMissionParser extends MissionParser {
+public class XmlMissionParser implements IMissionParser {
 
     @Override
     public Mission parse(File file) throws IOException {

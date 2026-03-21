@@ -2,13 +2,12 @@ package org.Result;
 
 import org.Base.Mission;
 import org.Logger.MissionsLogger;
+import org.Parsers.IMissionParser;
 import org.Parsers.JsonMissionParser;
-import org.Parsers.MissionParser;
 import org.Parsers.TxtMissionParser;
 import org.Parsers.XmlMissionParser;
 
 import java.io.File;
-import java.io.IOException;
 import java.util.Scanner;
 
 public class ConsoleUI {
@@ -49,23 +48,19 @@ public class ConsoleUI {
             return;
         }
 
-        MissionParser parser = getParserForFile(file);
-        if (parser == null) {
-            System.err.println("Ошибка: неподдерживаемый формат файла. Используйте .json, .xml или .txt");
-            return;
-        }
 
         try {
+            IMissionParser parser = getParserForFile(file);
             Mission mission = parser.parse(file);
             MissionPrinter.print(mission);
             logger.writeLog(mission);
-        } catch (IOException e) {
+        } catch (Exception e) {
             System.err.println("Ошибка при разборе файла: " + e.getMessage());
             e.printStackTrace();
         }
     }
 
-    private MissionParser getParserForFile(File file) {
+    private IMissionParser getParserForFile(File file) throws Exception {
         String name = file.getName().toLowerCase();
         if (name.endsWith(".json")) {
             return new JsonMissionParser();
@@ -74,7 +69,7 @@ public class ConsoleUI {
         } else if (name.endsWith(".txt")) {
             return new TxtMissionParser();
         } else {
-            return null;
+            throw new Exception("Ошибка: неподдерживаемый формат файла. Используйте .json, .xml или .txt");
         }
     }
 }

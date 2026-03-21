@@ -5,7 +5,7 @@ import org.Base.*;
 import java.io.*;
 import java.util.*;
 
-public class TxtMissionParser extends MissionParser {
+public class TxtMissionParser implements IMissionParser {
 
     @Override
     public Mission parse(File file) throws IOException {

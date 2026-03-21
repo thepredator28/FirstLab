@@ -10,7 +10,7 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
-public class JsonMissionParser extends MissionParser {
+public class JsonMissionParser implements IMissionParser {
 
     private final ObjectMapper mapper = new ObjectMapper();
 
